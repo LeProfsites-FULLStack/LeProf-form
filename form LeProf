@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لو بروف | تطوير المواقع — Brief</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#07090d; --card:rgba(16,20,28,.78); --line:rgba(255,255,255,.09);
+  --text:#f7f8fb; --muted:#9ca5b5; --gold:#d8b36a; --gold2:#f3d18b;
+  --input:#0d1118; --shadow:0 30px 90px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 85% 8%,rgba(216,179,106,.13),transparent 25%),
+  radial-gradient(circle at 8% 35%,rgba(91,107,141,.12),transparent 25%),var(--bg);
+  color:var(--text);font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:45px 45px}
+.container{width:min(1120px,92%);margin:auto}
+.hero{padding:70px 0 35px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(216,179,106,.28);background:rgba(216,179,106,.07);color:var(--gold2);padding:8px 16px;border-radius:999px;font-size:13px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold);display:block}
+h1{font-size:clamp(34px,6vw,68px);line-height:1.08;margin:22px 0 15px;letter-spacing:-1.8px}
+h1 span{color:var(--gold2)}
+.hero p{max-width:760px;margin:auto;color:var(--muted);font-size:16px;line-height:2}
+.notice{margin:28px auto 0;max-width:900px;padding:17px 20px;border:1px solid rgba(216,179,106,.18);border-radius:18px;background:linear-gradient(135deg,rgba(216,179,106,.08),rgba(255,255,255,.025));color:#ddd5c7;font-size:14px}
+.form{padding-bottom:80px}
+.card{background:linear-gradient(145deg,rgba(20,25,34,.9),rgba(10,13,19,.78));border:1px solid var(--line);border-radius:28px;padding:30px;margin:18px 0;box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.card-head{display:flex;gap:15px;align-items:center;margin-bottom:24px}
+.num{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#14110a;font-weight:800}
+.card h2{font-size:21px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.field{margin-bottom:17px}.field:last-child{margin-bottom:0}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:9px;color:#eceef2}
+label small{font-weight:400;color:#727c8c}
+input,textarea,select{
+  width:100%;border:1px solid rgba(255,255,255,.08);background:var(--input);color:var(--text);
+  border-radius:14px;padding:14px 15px;font:inherit;outline:none;transition:.25s;
+}
+input:focus,textarea:focus,select:focus{border-color:rgba(216,179,106,.65);box-shadow:0 0 0 4px rgba(216,179,106,.07)}
+textarea{min-height:105px;resize:vertical}
+.full{grid-column:1/-1}
+.options{display:flex;flex-wrap:wrap;gap:10px}
+.option{position:relative}.option input{position:absolute;opacity:0;pointer-events:none}
+.option span{display:block;padding:10px 15px;border:1px solid var(--line);background:#0d1118;border-radius:12px;color:#b7bfcc;font-size:13px;cursor:pointer;transition:.2s}
+.option input:checked+span{border-color:var(--gold);color:var(--gold2);background:rgba(216,179,106,.09)}
+.uploads{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.drop{
+  border:1px dashed rgba(216,179,106,.35);border-radius:18px;padding:25px;text-align:center;background:rgba(216,179,106,.035);cursor:pointer
+}
+.drop strong{display:block;margin:5px 0 7px}.drop small{color:var(--muted)}
+.drop input{display:none}
+.preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.preview img{width:66px;height:66px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.count{font-size:12px;color:var(--gold2);margin-top:8px}
+.required{color:#e6bd76}
+.submit-wrap{text-align:center;padding:30px 0}
+.submit{
+  border:0;border-radius:16px;padding:16px 34px;font:700 15px inherit;cursor:pointer;color:#16120a;
+  background:linear-gradient(135deg,#f3d18b,#c99e55);box-shadow:0 15px 40px rgba(216,179,106,.18);transition:.25s
+}
+.submit:hover{transform:translateY(-2px);box-shadow:0 20px 55px rgba(216,179,106,.28)}
+.status{margin:15px auto;color:var(--gold2);font-size:13px;min-height:20px}.error-box strong{display:block;color:#f0a06a;font-size:15px;margin-bottom:6px}.error-box span{display:block;color:#d8c8bd;font-size:13px}
+.footer{text-align:center;color:#606979;font-size:11px;padding:0 0 35px}
+@media(max-width:760px){.grid,.uploads{grid-template-columns:1fr}.card{padding:22px;border-radius:22px}.hero{padding-top:40px}.full{grid-column:auto}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="container">
+    <div class="badge"><i></i> Lo_Prof — WEBSITE DEVELOPMENT</div>
+    <h1>استبيان <span>تطوير الموقع</span></h1>
+    <p>كل إجابة تساعدنا على فهم احتياج حضرتك بدقة، وبناء تجربة رقمية تليق بالعلامة التجارية وتحقق الهدف المطلوب من الموقع.</p>
+    <div class="notice">بنعتذر على وقت حضرتك في الرسالة ولكن دي معلومات لمساعدة حضرتك بأفضل نتيجة وشكل.</div>
+  </div>
+</header>
+
+<main class="container form">
+<form id="briefForm" method="POST" action="https://formsubmit.co/leprofsites@gmail.com" enctype="multipart/form-data">
+
+<section class="card">
+<div class="card-head"><div class="num">01</div><div><h2>طبيعة الموقع والهدف منه</h2><div class="sub">فهم المشروع من البداية</div></div></div>
+<div class="grid">
+<div class="field"><label>إيه نوع الموقع المطلوب بالضبط؟</label><input name="نوع الموقع" placeholder=""></div>
+<div class="field"><label>إيه الهدف الأساسي من الموقع؟</label><input name="الهدف" placeholder="جلب عملاء / عرض أعمال / غير ذلك..."></div>
+<div class="field"><label>الموقع موجه لأي بلد أو سوق؟</label><input name="السوق" placeholder="مثال: مصر"></div>
+<div class="field"><label>هل الموقع محتاج يكون متعدد اللغات؟</label><input name="اللغات" placeholder="العربية فقط / عربي وإنجليزي / أخرى"></div>
+</div></section>
+
+<section class="card">
+<div class="card-head"><div class="num">02</div><div><h2>الجمهور والمنافسين</h2><div class="sub">تحديد أسلوب التصميم والرسالة</div></div></div>
+<div class="field"><label>مين الجمهور المستهدف للموقع؟</label><textarea name="الجمهور" placeholder="اكتب الفئة أو أنواع العملاء المستهدفين..."></textarea></div>
+<div class="field"><label>هل فيه مواقع معينة عاجباك من ناحية التصميم أو طريقة العرض؟</label><textarea name="المنافسين" placeholder="ضع الروابط أو اذكر أمثلة..."></textarea></div>
+</section>
+
+<section class="card">
+<div class="card-head"><div class="num">03</div><div><h2>المحتوى والهوية البصرية</h2><div class="sub">الصورة التي سيظهر بها البراند — اختياري، يمكننا إنشاؤه ولكن نحتاج بعض المعلومات من حضرتك</div></div></div>
+<div class="grid">
+<div class="field"><label>هل الهوية البصرية جاهزة؟</label><input name="الهوية" placeholder="اللوجو / الألوان / الخطوط..."></div>
+<div class="field"><label>هل المحتوى النصي والصور جاهزة؟</label><input name="المحتوى" placeholder="جاهز / جزء منه / محتاج مساعدة"></div>
+<div class="field full"><label>هل يوجد أي ألوان أو Designs لا تريد استخدامها نهائيًا؟</label><textarea name="ممنوعات التصميم" placeholder="اكتب أي تفضيلات أو أشياء لا تريدها..."></textarea></div>
+</div></section>
+
+<section class="card">
+<div class="card-head"><div class="num">04</div><div><h2>الخدمات والمنتجات</h2><div class="sub">تفاصيل ما سيتم عرضه داخل الموقع</div></div></div>
+<div class="field"><label>ما هي الخدمات التي تقدمها الشركة بالتحديد؟</label><textarea name="الخدمات" placeholder="اكتب الخدمات بالتفصيل..."></textarea></div>
+<div class="grid">
+<div class="field"><label>هل لكل خدمة وصف وصور ومشروعات سابقة؟</label><input name="تفاصيل الخدمات"></div>
+<div class="field"><label>هل الأسعار ثابتة أم تختلف حسب المقاسات والخامات؟</label><input name="الأسعار"></div>
+<div class="field"><label>هل نعرض الأسعار أم يكون التواصل لطلب عرض سعر؟</label><input name="عرض السعر"></div>
+<div class="field"><label>هل توجد خدمات جديدة متوقعة مستقبلًا؟</label><input name="خدمات مستقبلية"></div>
+</div></section>
+
+<section class="card">
+<div class="card-head"><div class="num">05</div><div><h2>المشاريع وسابقة الأعمال</h2><div class="sub">عرض الخبرة بشكل احترافي</div></div></div>
+<div class="grid">
+<div class="field"><label>هل يوجد Gallery جاهز للمشروعات؟</label><input name="Gallery"></div>
+<div class="field"><label>هل كل مشروع يحتاج صفحة أو تفاصيل منفصلة؟</label><input name="صفحات المشاريع"></div>
+<div class="field"><label>هل تريد تصنيف المشاريع حسب نوع الخدمة أو المكان؟</label><input name="تصنيف المشاريع"></div>
+<div class="field"><label>هل توجد مشاريع مهمة تريد إبرازها بشكل خاص؟</label><input name="مشاريع مهمة"></div>
+<div class="field full"><label>هل تسمح باستخدام صور احترافية مؤقتة عند عدم توفر صور كافية؟</label><input name="صور مؤقتة"></div>
+</div></section>
+
+<section class="card">
+<div class="card-head"><div class="num">06</div><div><h2>التواصل وتحويل الزائر إلى عميل</h2><div class="sub">قنوات التواصل المطلوبة</div></div></div>
+<div class="grid">
+<div class="field"><label>رقم WhatsApp الرسمي <small>أساسي للتواصل مع حضرتك</small></label><input name="WhatsApp" placeholder=""></div>
+<div class="field"><label>هل يوجد أكثر من رقم للتواصل؟</label><input name="أرقام التواصل"></div>
+<div class="field"><label>هل تريد زر اتصال مباشر؟</label><input name="اتصال مباشر"></div>
+<div class="field"><label>البريد الإلكتروني الرسمي</label><input name="البريد"></div>
+<div class="field full"><label>هل تريد تحديد موقع الشركة على Google Maps؟</label><input name="Google Maps"></div>
+<div class="field full"><label>ما البيانات المطلوبة في نموذج طلب عرض السعر؟</label><textarea name="بيانات النموذج" placeholder="الاسم، الهاتف، نوع الخدمة، المقاسات، الملاحظات..."></textarea></div>
+</div></section>
+
+<section class="card">
+<div class="card-head"><div class="num">07</div><div><h2>الصفحات والـ Features</h2><div class="sub">تحديد نطاق الموقع</div></div></div>
+<div class="field"><label>إيه الصفحات الأساسية اللي محتاجها في الموقع؟</label><textarea name="الصفحات" placeholder="Home, About, Services, Gallery, Projects, Contact..."></textarea></div>
+<div class="field"><label>هل محتاج ميزات خاصة؟</label><textarea name="Features" placeholder="WhatsApp، نموذج تواصل، حسابات مستخدمين..."></textarea></div>
+</section>
+
+<section class="card">
+<div class="card-head"><div class="num">08</div><div><h2>التصميم وتجربة المستخدم</h2><div class="sub">اختيار الـ Visual Direction</div></div></div>
+<div class="field"><label>اختار الطابع الأقرب لرغبتك</label>
+<div class="options">
+<label class="option"><input type="radio" name="الطابع" value="فخم وLuxury"><span>فخم و Luxury</span></label>
+<label class="option"><input type="radio" name="الطابع" value="عصري"><span>عصري</span></label>
+<label class="option"><input type="radio" name="الطابع" value="Minimal"><span>Minimal</span></label>
+<label class="option"><input type="radio" name="الطابع" value="رسمي"><span>رسمي</span></label>
+<label class="option"><input type="radio" name="الطابع" value="مفتوح"><span>مفتوح للاقتراح</span></label>
+</div></div>
+<div class="grid">
+<div class="field"><label>هل الأولوية للكمبيوتر أم الموبايل؟</label><input name="الأولوية"></div>
+<div class="field"><label>Animations كثيرة أم حركات بسيطة وسريعة؟</label><input name="Animations"></div>
+
+
+</div></section>
+
+<section class="card">
+<div class="card-head"><div class="num">09</div><div><h2>SEO والظهور في Google</h2><div class="sub">الوصول للعملاء من البحث</div></div></div>
+<div class="grid">
+<div class="field"><label>ما المناطق التي تستهدفها الشركة؟</label><input name="المناطق"></div>
+<div class="field"><label>هل تريد صفحة منفصلة لكل منطقة؟</label><input name="صفحات المناطق"></div>
+<div class="field"><label>هل يوجد Google Business Profile؟</label><input name="Business Profile"></div>
+<div class="field"><label>هل تريد Google Analytics وSearch Console؟</label><input name="Analytics Search Console"></div>
+</div></section>
+
+<section class="card">
+<div class="card-head"><div class="num">10</div><div><h2>لوحة التحكم</h2><div class="sub">إدارة الموقع بعد التسليم</div></div></div>
+<div class="grid">
+<div class="field full"><label>ما الأشياء التي يجب أن يستطيع Admin تعديلها؟</label><textarea name="صلاحيات Admin" placeholder="الخدمات، الصور، المشاريع، النصوص، بيانات التواصل..."></textarea></div>
+<div class="field"><label>هل يحتاج Admin لإضافة وحذف وتعديل الخدمات؟</label><input name="تعديل الخدمات"></div>
+<div class="field"><label>هل يحتاج لإدارة رسائل العملاء؟</label><input name="إدارة الرسائل"></div>
+<div class="field"><label>هل تريد أكثر من Admin؟</label><input name="عدد Admin"></div>
+<div class="field"><label>هل تحتاج صلاحيات مختلفة لكل مستخدم؟</label><input name="صلاحيات المستخدمين"></div>
+</div></section>
+
+<section class="card">
+<div class="card-head"><div class="num">11</div><div><h2>الأمان والإدارة</h2><div class="sub">الحماية والاستمرارية</div></div></div>
+<div class="grid">
+<div class="field"><label>هل يوجد نظام تسجيل دخول للـ Admin؟</label><input name="تسجيل الدخول"></div>
+<div class="field"><label>هل تحتاج Backup للمحتوى؟</label><input name="Backup"></div>
+<div class="field"><label>من المسؤول عن تحديث الموقع بعد التسليم؟</label><input name="التحديث بعد التسليم"></div>
+<div class="field"><label>هل تحتاج صيانة ودعم فني بعد إطلاق الموقع؟</label><input name="الصيانة"></div>
+</div></section>
+
+
+
+<section class="card">
+<div class="card-head"><div class="num">12</div><div><h2>المحتوى القانوني</h2><div class="sub">المتطلبات القانونية</div></div></div>
+<div class="grid">
+<div class="field"><label>هل تحتاج Privacy Policy؟</label><input name="Privacy Policy"></div>
+<div class="field"><label>هل تحتاج Terms & Conditions؟</label><input name="Terms"></div>
+<div class="field"><label>هل تحتاج Cookie Policy؟</label><input name="Cookie Policy"></div>
+<div class="field"><label>هل توجد بيانات قانونية أو سجل تجاري تريد إظهاره؟</label><input name="البيانات القانونية"></div>
+</div></section>
+
+
+
+<section class="card">
+<div class="card-head"><div class="num">13</div><div><h2>إرفاق الملفات</h2><div class="sub">اللوجو والصور الخاصة بالمشروع</div></div></div>
+<div class="uploads">
+<label class="drop">📁<strong>إرفاق اللوجو</strong><small>صورة واحدة — PNG / JPG / SVG</small><input id="logo" name="logo_upload" type="file" accept="image/*"></label>
+<label class="drop">🖼️<strong>إرفاق صور المشروع</strong><small>اختياري — يمكننا إنشاء الصور إذا أردت</small><input id="photos" name="photos" type="file" accept="image/*" multiple>
+<input id="logoFile" name="logo" type="file" accept="image/*" style="display:none">
+<input id="pdfFile" name="response_pdf" type="file" accept="application/pdf" style="display:none">
+<input type="hidden" name="_subject" value="Lo_Prof — طلب تطوير موقع جديد">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="true"></label>
+</div>
+<div id="logoPreview" class="preview"></div><div id="photoPreview" class="preview"></div><div id="photoCount" class="count"></div>
+</section>
+
+<section class="card">
+<div class="card-head"><div class="num">14</div><div><h2>Recommendation</h2><div class="sub">أي تفاصيل إضافية تساعدنا على تقديم أفضل نتيجة</div></div></div>
+<div class="field">
+<label>هل عند حضرتك أي استفسار بخصوص الخدمة؟</label>
+<textarea name="Recommendation" placeholder="اكتب استفسارك أو أي ملاحظة هنا..."></textarea>
+</div>
+</section>
+
+<div class="submit-wrap">
+<button class="submit" type="submit">إرسال الرد إلى Lo_Prof</button>
+<div class="status" id="status"></div>
+</div>
+</form>
+</main>
+<div class="footer">Lo_Prof • Website Development Brief</div>
+
+<script>
+const WHATSAPP_NUMBER = ""; // ضع الرقم هنا لاحقًا بدون + أو مسافات، مثال: 201xxxxxxxxx
+
+const MIN_BUDGET = 3000;
+const BUDGET_WARNING = "يرجى العلم أن أسعار المواقع تبدأ من 3000 فيما فوق";
+const BUDGET_FOLLOWUP = "وده بيتحدد حسب التصميم المناسب مع حضرتك.";
+
+const logo = document.getElementById('logo');
+const photos = document.getElementById('photos');
+const logoPreview = document.getElementById('logoPreview');
+const photoPreview = document.getElementById('photoPreview');
+const photoCount = document.getElementById('photoCount');
+
+logo.addEventListener('change', () => {
+  logoPreview.innerHTML='';
+  const file=logo.files[0];
+  if(file){
+    const img=document.createElement('img'); img.src=URL.createObjectURL(file); logoPreview.appendChild(img);
+  }
+});
+
+photos.addEventListener('change', () => {
+  photoPreview.innerHTML='';
+  const files=[...photos.files];
+  if(files.length>20){ photoCount.textContent='تم اختيار الصور'; }
+  else photoCount.textContent=`تم اختيار ${files.length} صورة`;
+  files.forEach(file=>{
+    const img=document.createElement('img'); img.src=URL.createObjectURL(file); photoPreview.appendChild(img);
+  });
+});
+
+document.getElementById('briefForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+
+  const form = e.target;
+  const status = document.getElementById('status');
+  status.className = 'status';
+  status.textContent = 'جاري تجهيز الرد وإرسال البيانات...';
+
+  try {
+    const data = new FormData(form);
+    const entries = [];
+    for(const [key,value] of data.entries()){
+      if(value instanceof File) continue;
+      if(key.startsWith('_')) continue;
+      if(value) entries.push(`${key}: ${value}`);
+    }
+
+    const pdfText = [
+      'Lo_Prof — Website Development Brief',
+      'استبيان تطوير الموقع',
+      '',
+      ...entries,
+      '',
+      `المرفقات: اللوجو والصور مرفقة مع هذا البريد حسب الملفات التي اختارها العميل.`,
+      ''
+    ].join('\n');
+
+    if(window.jspdf){
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({orientation:'p', unit:'mm', format:'a4'});
+      try {
+        const fontUrl = 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/amiri/Amiri-Regular.ttf';
+        const response = await fetch(fontUrl);
+        if(response.ok){
+          const buffer = await response.arrayBuffer();
+          let binary = '';
+          const bytes = new Uint8Array(buffer);
+          const chunk = 0x8000;
+          for(let i=0;i<bytes.length;i+=chunk){
+            binary += String.fromCharCode(...bytes.subarray(i, Math.min(i+chunk, bytes.length)));
+          }
+          const base64 = btoa(binary);
+          doc.addFileToVFS('Amiri-Regular.ttf', base64);
+          doc.addFont('Amiri-Regular.ttf', 'Amiri', 'normal');
+          doc.setFont('Amiri');
+        }
+      } catch(fontError) {
+        console.warn('Arabic font could not be loaded.', fontError);
+      }
+
+      doc.setFontSize(18);
+      doc.text('Lo_Prof', 190, 18, {align:'right'});
+      doc.setFontSize(13);
+      doc.text('Website Development Brief', 190, 27, {align:'right'});
+      doc.setFontSize(11);
+
+      const lines = doc.splitTextToSize(pdfText, 175);
+      let y = 40;
+      for(const line of lines){
+        if(y > 280){
+          doc.addPage();
+          y = 20;
+        }
+        doc.text(line, 190, y, {align:'right'});
+        y += 6;
+      }
+
+      const pdfBlob = doc.output('blob');
+      const pdfFile = new File([pdfBlob], 'Lo_Prof_Website_Brief.pdf', {type:'application/pdf'});
+      const pdfInput = document.getElementById('pdfFile');
+      const dt = new DataTransfer();
+      dt.items.add(pdfFile);
+      pdfInput.files = dt.files;
+    }
+
+    const logoInput = document.getElementById('logo');
+    if(logoInput.files[0]){
+      const hiddenLogo = document.getElementById('logoFile');
+      const dtLogo = new DataTransfer();
+      dtLogo.items.add(logoInput.files[0]);
+      hiddenLogo.files = dtLogo.files;
+    }
+
+    // Submit normally so FormSubmit can receive file attachments.
+    status.textContent = 'تم تجهيز الطلب، جاري الإرسال إلى البريد الإلكتروني...';
+    HTMLFormElement.prototype.submit.call(form);
+
+  } catch(error) {
+    console.error(error);
+    status.className = 'status error-visible';
+    status.innerHTML = `<div class="error-box"><strong>حدث خطأ أثناء تجهيز الملف.</strong><span>يرجى المحاولة مرة أخرى.</span></div>`;
+  }
+});
+</script>
+</body>
+</html>
